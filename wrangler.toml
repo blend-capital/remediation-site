@@ -1,0 +1,23 @@
+name = "blend-remediation"
+pages_build_output_dir = "web/dist"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Non-secret config. Local development overrides these in .dev.vars.
+# Secrets (wrangler pages secret put): DIDIT_API_KEY, DIDIT_WEBHOOK_SECRET,
+# DIDIT_WORKFLOW_ID, CHALLENGE_SIGNING_SECRET.
+[vars]
+DIDIT_MODE = "live"
+HOME_DOMAIN = "remediation.blend.capital"
+SITE_URL = "https://remediation.blend.capital"
+SITE_URL_ALIASES = "https://blend-remediation.pages.dev"
+NETWORK_PASSPHRASE = "Public Global Stellar Network ; September 2015"
+HORIZON_URL = "https://horizon.stellar.org"
+CONTACT_EMAIL = "admin@zenithprotocols.com"
+MAX_DECLINED_ATTEMPTS = "3"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blend-remediation"
+database_id = "8b156641-0e40-41f2-b4ae-e9e29e0b1749"
+migrations_dir = "migrations"

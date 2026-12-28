@@ -1,0 +1,15 @@
+DIDIT_MODE=mock
+CHALLENGE_SIGNING_SECRET=S...
+HOME_DOMAIN=remediation.blend.capital
+NETWORK_PASSPHRASE=Public Global Stellar Network ; September 2015
+HORIZON_URL=https://horizon.stellar.org
+CONTACT_EMAIL=admin@zenithprotocols.com
+SITE_URL=http://127.0.0.1:8788
+MAX_DECLINED_ATTEMPTS=3
+# sandbox / live only:
+# DIDIT_API_KEY=
+# DIDIT_WEBHOOK_SECRET=
+# DIDIT_WORKFLOW_ID=
+
+# Local testing through a tunnel only: extra hostnames mock mode may answer on.
+# MOCK_ALLOWED_HOSTS=

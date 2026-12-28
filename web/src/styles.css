@@ -1,0 +1,405 @@
+/* Colours, font and proportions follow blend-ui (src/theme.ts). */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v11-latin-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v11-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v11-latin-700.woff2') format('woff2');
+}
+
+:root {
+  --bg: #191b1f;
+  --paper: #212429;
+  --menu: #2e3138;
+  --primary: #36b04a;
+  --lend: #00c4ef;
+  --warning-opaque: #ffcb0026;
+  --error: #ff3366;
+  --error-opaque: #ff336626;
+  --text: #ffffff;
+  --text-secondary: #979797;
+  --radius: 8px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', Roboto, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.page {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 30px 16px 40px;
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  padding: 4px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  width: 42px;
+  height: 42px;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.473;
+}
+
+.card h2:not(:first-child) {
+  margin-top: 20px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+a,
+.link {
+  color: var(--lend);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--lend);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+.card {
+  margin-bottom: 12px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.button:disabled {
+  background: var(--menu);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.button.secondary {
+  background: var(--menu);
+  color: var(--text);
+}
+
+.secondary-route {
+  margin-bottom: 12px;
+}
+
+.panel,
+.manual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.panel {
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.panel p,
+.manual p {
+  margin: 0;
+}
+
+.panel .button,
+.manual .button {
+  margin-bottom: 0;
+}
+
+.panel .button {
+  align-self: flex-start;
+}
+
+label,
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+input:not([type='checkbox']),
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--menu);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.panel input:not([type='checkbox']) {
+  background: var(--paper);
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+  word-break: break-all;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.passphrase {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.address-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.address {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.amount {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.amount span {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.amount strong {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+}
+
+.manual + .notice,
+.button + .notice {
+  margin-top: 12px;
+}
+
+.notice p {
+  margin: 4px 0 0;
+}
+
+.notice.warn {
+  background: var(--warning-opaque);
+}
+
+.notice.error {
+  background: var(--error-opaque);
+}
+
+.notice.error strong {
+  color: var(--error);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+}
+
+.result {
+  border-left: 4px solid var(--accent);
+}
+
+.result h2 {
+  color: var(--accent);
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0 0 4px;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding: 16px 10px 32px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .panel .button {
+    align-self: stretch;
+  }
+}
+
+.prose h2 {
+  margin-top: 22px;
+}
+.prose ul {
+  padding-left: 20px;
+}
+.prose li {
+  margin: 6px 0;
+}
+
+.prose h3 {
+  margin: 14px 0 4px;
+  font-size: 1rem;
+}
