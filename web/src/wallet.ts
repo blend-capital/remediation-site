@@ -25,6 +25,9 @@ const WALLETCONNECT_PROJECT_ID =
 // the browser, on first use, so the wallet code stays out of the main bundle.
 let walletConnectModule: WalletConnectModuleInstance | undefined;
 let walletKitPromise: Promise<WalletKit> | undefined;
+let walletConnectReady: Promise<void> | undefined;
+
+const WALLETCONNECT_TIMEOUT_MS = 5000;
 
 function getWalletKit(): Promise<WalletKit> {
   if (!walletKitPromise) {
@@ -34,6 +37,24 @@ function getWalletKit(): Promise<WalletKit> {
     });
   }
   return walletKitPromise;
+}
+
+/** Load the wallet kit ahead of the first click. A failure is retried on connect. */
+export function preloadWallets(): void {
+  getWalletKit().catch((e) =>
+    console.error("Unable to initialize wallet kit:", e),
+  );
+}
+
+// The WalletConnect module starts its client in the background and has no event
+// for it. The picker reads availability once, when it opens, so opening it
+// earlier lists WalletConnect as not installed. Gives up after the timeout so
+// the other wallets stay usable when WalletConnect is down.
+async function waitForWalletConnect(module: WalletModule): Promise<void> {
+  const deadline = Date.now() + WALLETCONNECT_TIMEOUT_MS;
+  while (!(await module.isAvailable()) && Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
 }
 
 async function initializeWalletKit(): Promise<WalletKit> {
@@ -82,6 +103,7 @@ async function initializeWalletKit(): Promise<WalletKit> {
           : WalletConnectTargetChain.TESTNET,
       ],
     });
+    walletConnectReady = waitForWalletConnect(walletConnectModule);
   }
 
   const modules: WalletModule[] = [
@@ -118,6 +140,7 @@ function errorMessage(e: unknown): string {
 /** Open the wallet picker and return the chosen address. */
 export async function connectWallet(): Promise<string> {
   const walletKit = await getWalletKit();
+  await walletConnectReady;
   // clear any existing WalletConnect session before establishing a new one,
   // otherwise the kit accumulates stale sessions for the same address
   if (walletConnectModule !== undefined) {
