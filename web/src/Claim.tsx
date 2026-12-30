@@ -1,4 +1,10 @@
-import { useRef, useState, type CSSProperties, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+} from "react";
 import {
   api,
   ApiError,
@@ -12,6 +18,7 @@ import { problemFor, type Problem } from "./messages";
 import {
   connectWallet,
   disconnectWallet,
+  preloadWallet,
   signXdr,
   WalletCancelled,
 } from "./wallet";
@@ -65,6 +72,12 @@ export function Claim({
   const [copied, setCopied] = useState<string | null>(null);
   // Answers that arrive after a reset or an address change are dropped.
   const generation = useRef(0);
+
+  useEffect(() => {
+    // the delay gives Chrome time to load wallet extensions, as in blend-ui
+    const timer = setTimeout(preloadWallet, 750);
+    return () => clearTimeout(timer);
+  }, []);
 
   function clear(addr: string | null, from: Mode) {
     setMode(from);

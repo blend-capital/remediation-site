@@ -104,6 +104,25 @@ async function initializeWalletKit(): Promise<WalletKit> {
   return StellarWalletsKit;
 }
 
+/**
+ * Load the wallet kit ahead of the first click. WalletConnect builds its client
+ * in the background, and the picker lists it as "Install" until that is done.
+ */
+export function preloadWallet(): void {
+  getWalletKit().catch((e) =>
+    console.error("Unable to initialize wallet kit:", e),
+  );
+}
+
+/** Wait for WalletConnect's client, at most `timeoutMs`, so the other wallets still work without it. */
+async function walletConnectReady(timeoutMs = 5000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (walletConnectModule !== undefined && Date.now() < deadline) {
+    if (await walletConnectModule.isAvailable()) return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+}
+
 /** Thrown when the user closes the wallet picker without choosing. */
 export class WalletCancelled extends Error {}
 
@@ -118,6 +137,7 @@ function errorMessage(e: unknown): string {
 /** Open the wallet picker and return the chosen address. */
 export async function connectWallet(): Promise<string> {
   const walletKit = await getWalletKit();
+  await walletConnectReady();
   // clear any existing WalletConnect session before establishing a new one,
   // otherwise the kit accumulates stale sessions for the same address
   if (walletConnectModule !== undefined) {
