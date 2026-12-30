@@ -37,7 +37,7 @@ const walletProblem = (
 // The repository that holds the payout table and the code that computes it.
 const CALCULATION_URL =
   import.meta.env.VITE_CALCULATION_URL ||
-  "https://github.com/xycloo/blend-comet-remediation";
+  "https://github.com/xycloo/blend-comet-lp-remediation";
 const SEP10_URL =
   "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md";
 const STELLAR_LAB_SIGN = "https://lab.stellar.org/transaction/sign";
